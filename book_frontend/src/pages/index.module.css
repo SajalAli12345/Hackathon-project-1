@@ -1,0 +1,105 @@
+/**
+ * CSS files with the .module.css suffix will be treated as CSS modules
+ * and scoped locally.
+ */
+
+.heroBanner {
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--ifm-color-primary-lightest) 0%, var(--ifm-color-background) 100%);
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 2rem;
+  }
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.featuresSection {
+  padding: 4rem 0;
+  background-color: var(--ifm-color-background-light);
+}
+
+.featureCard {
+  background: var(--ifm-color-background);
+  border-radius: var(--ifm-card-border-radius);
+  padding: var(--ifm-card-padding);
+  margin-bottom: var(--ifm-spacing-lg);
+  box-shadow: var(--ifm-card-shadow);
+  transition: var(--ifm-transition-ease);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.featureCard:hover {
+  box-shadow: var(--ifm-card-shadow-hover);
+  transform: translateY(-5px);
+}
+
+.featureCard h3 {
+  color: var(--ifm-color-primary);
+  margin-bottom: var(--ifm-spacing-sm);
+}
+
+.featureCard a {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+  font-weight: var(--ifm-font-weight-semibold);
+  margin-top: auto;
+  display: inline-block;
+}
+
+.featureCard a:hover {
+  text-decoration: underline;
+}
+
+.quickStartSection {
+  padding: 4rem 0;
+}
+
+.quickStartSection h2 {
+  text-align: center;
+  margin-bottom: var(--ifm-spacing-xl);
+  color: var(--ifm-color-text);
+}
+
+.quickStartSection h3 {
+  color: var(--ifm-color-primary);
+  margin-bottom: var(--ifm-spacing-sm);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 996px) {
+  .featuresSection,
+  .quickStartSection {
+    padding: 2rem 0;
+  }
+
+  .featureCard {
+    margin-bottom: var(--ifm-spacing-md);
+  }
+}
+
+/* Accessibility improvements */
+.featureCard:focus-within {
+  outline: var(--ifm-focus-ring-width) var(--ifm-focus-ring-style) var(--ifm-focus-ring-color);
+  outline-offset: var(--ifm-focus-ring-offset);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .featureCard {
+    border: 1px solid var(--ifm-color-text);
+  }
+}

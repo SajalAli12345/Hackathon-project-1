@@ -1,0 +1,103 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+.navbarEnhancements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  width: 100%;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: var(--ifm-font-size-sm);
+  color: var(--ifm-color-text-light);
+  padding: 0.25rem 0;
+}
+
+.breadcrumbLink {
+  color: var(--ifm-color-text-light);
+  text-decoration: none;
+  transition: var(--ifm-transition-ease);
+}
+
+.breadcrumbLink:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+.breadcrumbSeparator {
+  color: var(--ifm-color-text-lighter);
+}
+
+.locationIndicator {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navItemIndicator {
+  position: relative;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--ifm-button-border-radius);
+  transition: var(--ifm-transition-ease);
+}
+
+.navItemIndicator.active {
+  background-color: var(--ifm-color-primary-lightest);
+}
+
+.navItemLink {
+  color: var(--ifm-color-text-light);
+  text-decoration: none;
+  font-weight: var(--ifm-font-weight-medium);
+  transition: var(--ifm-transition-ease);
+}
+
+.navItemLink:hover {
+  color: var(--ifm-color-primary);
+}
+
+.navItemLink.active {
+  color: var(--ifm-color-primary);
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 996px) {
+  .navbarEnhancements {
+    display: none;
+  }
+
+  .locationIndicator {
+    display: none;
+  }
+}
+
+/* Focus styles for accessibility */
+.navItemLink:focus,
+.breadcrumbLink:focus {
+  outline: var(--ifm-focus-ring-width) var(--ifm-focus-ring-style) var(--ifm-focus-ring-color);
+  outline-offset: var(--ifm-focus-ring-offset);
+  border-radius: calc(var(--ifm-button-border-radius) * 0.5);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .navItemIndicator.active {
+    border: 2px solid var(--ifm-color-text);
+  }
+
+  .navItemLink.active {
+    text-decoration: underline;
+  }
+}

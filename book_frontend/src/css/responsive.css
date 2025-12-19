@@ -1,0 +1,227 @@
+/**
+ * Responsive design styles for the Docusaurus UI upgrade
+ * Mobile-first approach for the Physical AI & Humanoid Robotics textbook website
+ */
+
+/* Mobile Styles (320px - 768px) */
+@media (max-width: 768px) {
+  /* Navbar adjustments */
+  .navbar {
+    height: var(--ifm-navbar-height);
+    padding: var(--ifm-navbar-padding-vertical) var(--ifm-navbar-padding-horizontal);
+  }
+
+  .navbar__items {
+    flex-wrap: wrap;
+  }
+
+  /* Sidebar adjustments */
+  .sidebar {
+    width: 100% !important;
+    position: relative;
+    transform: translateX(0) !important;
+    transition: none !important;
+  }
+
+  .sidebar--showing {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80%;
+    height: 100vh;
+    z-index: 1000;
+  }
+
+  .sidebar__backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+
+  /* Content adjustments */
+  .main-wrapper {
+    padding: var(--ifm-spacing-sm);
+  }
+
+  .container {
+    padding: 0 var(--ifm-spacing-sm);
+  }
+
+  /* Typography adjustments */
+  .hero__title {
+    font-size: var(--ifm-font-size-3xl);
+    line-height: var(--ifm-line-height-tight);
+  }
+
+  .hero__subtitle {
+    font-size: var(--ifm-font-size-lg);
+  }
+
+  /* Button adjustments */
+  .button {
+    padding: var(--ifm-button-padding-vertical) var(--ifm-button-padding-horizontal);
+    font-size: var(--ifm-button-size-medium);
+    width: 100%;
+    margin-bottom: var(--ifm-spacing-sm);
+  }
+
+  /* Card adjustments */
+  .card {
+    margin: var(--ifm-spacing-sm) 0;
+  }
+
+  /* Code block adjustments */
+  .prism-code {
+    font-size: var(--ifm-font-size-sm);
+    padding: var(--ifm-pre-padding);
+    border-radius: var(--ifm-code-border-radius);
+  }
+
+  /* Table adjustments */
+  .table {
+    font-size: var(--ifm-font-size-xs);
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Search adjustments */
+  .navbar__search {
+    display: none;
+  }
+
+  .search-bar-mobile {
+    display: block;
+  }
+}
+
+/* Tablet Styles (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Sidebar adjustments */
+  .sidebar {
+    width: 250px !important;
+  }
+
+  /* Content adjustments */
+  .main-wrapper {
+    padding: var(--ifm-spacing-md);
+  }
+
+  /* Typography adjustments */
+  .hero__title {
+    font-size: var(--ifm-font-size-4xl);
+  }
+
+  /* Card layout adjustments */
+  .row--justify-center {
+    flex-direction: column;
+  }
+
+  .col {
+    margin-bottom: var(--ifm-spacing-md);
+  }
+}
+
+/* Desktop Adjustments */
+@media (min-width: 1025px) {
+  /* Sidebar adjustments */
+  .sidebar {
+    width: var(--ifm-sidebar-width) !important;
+  }
+
+  /* Content adjustments */
+  .main-wrapper {
+    padding: var(--ifm-spacing-lg);
+  }
+
+  /* Typography adjustments */
+  .hero__title {
+    font-size: var(--ifm-font-size-5xl);
+  }
+}
+
+/* Touch-friendly controls */
+@media (hover: none) and (pointer: coarse) {
+  /* Increase touch target sizes */
+  .navbar__item,
+  .button,
+  .pagination-nav__link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Increase spacing between interactive elements */
+  .menu__list-item {
+    padding: var(--ifm-spacing-xs) var(--ifm-spacing-sm);
+  }
+
+  /* Larger focus indicators */
+  .navbar__item:focus,
+  .button:focus,
+  .pagination-nav__link:focus {
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+}
+
+/* Orientation adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .navbar {
+    height: 3rem;
+  }
+
+  .hero {
+    padding: var(--ifm-spacing-md) 0;
+  }
+}
+
+@media (orientation: portrait) {
+  .hero {
+    padding: var(--ifm-spacing-xl) 0;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .navbar,
+  .sidebar,
+  .card {
+    border: 1px solid var(--ifm-color-text);
+  }
+
+  .button--outline {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .sidebar,
+  .pagination-nav {
+    display: none;
+  }
+
+  .main-wrapper {
+    padding: 0;
+  }
+
+  .container {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,60 @@
+/**
+ * Custom styles for enhanced code blocks
+ */
+
+.codeBlockContainer {
+  margin: var(--ifm-spacing-md) 0;
+  border-radius: var(--ifm-pre-border-radius);
+  overflow: hidden;
+  box-shadow: var(--ifm-card-shadow);
+}
+
+.codeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--ifm-pre-background);
+  padding: var(--ifm-spacing-xs) var(--ifm-spacing-sm);
+  border-bottom: 1px solid var(--ifm-color-border);
+  font-size: var(--ifm-font-size-sm);
+  font-weight: var(--ifm-font-weight-medium);
+  color: var(--ifm-color-text-light);
+}
+
+.codeLanguage {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Style for the copy button */
+.codeHeader button {
+  background: none;
+  border: none;
+  color: var(--ifm-color-text-light);
+  cursor: pointer;
+  padding: var(--ifm-spacing-xs);
+  border-radius: var(--ifm-button-border-radius);
+  transition: var(--ifm-transition-ease);
+}
+
+.codeHeader button:hover {
+  background-color: var(--ifm-color-background-light);
+  color: var(--ifm-color-primary);
+}
+
+.codeHeader button:focus {
+  outline: var(--ifm-focus-ring-width) var(--ifm-focus-ring-style) var(--ifm-focus-ring-color);
+  outline-offset: var(--ifm-focus-ring-offset);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .codeHeader {
+    border-bottom: 2px solid var(--ifm-color-text);
+  }
+}
+
+/* Accessibility improvements */
+.codeBlockContainer:focus-within {
+  box-shadow: 0 0 0 2px var(--ifm-focus-ring-color);
+}
